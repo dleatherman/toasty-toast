@@ -1,6 +1,21 @@
+toasty-toaster,
+toasty-toast {
+  --_spacing: var(--toasty-spacing, 1rem);
+}
+
 toasty-toaster {
-  display: block;
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--toasty-gap, var(--_spacing));
+  padding: var(--_spacing);
+  /* The toaster can span the page, so let clicks through around the toasts */
+  pointer-events: none;
   position: fixed;
+  z-index: var(--toasty-z-index, auto);
+}
+toasty-toaster > * {
+  pointer-events: auto;
 }
 toasty-toaster[vertical="bottom"] {
   bottom: 0;
@@ -16,77 +31,84 @@ toasty-toaster[horizontal="left"] {
   left: 0;
 }
 toasty-toaster[horizontal="right"] {
+  align-items: flex-end;
   right: 0;
 }
 toasty-toaster[horizontal="center"] {
+  align-items: center;
   left: 0;
-  margin-inline: auto;
   right: 0;
-  text-align: center;
-  width: auto;
 }
-toasty-toaster[horizontal="center"] toasty-toast {
-  margin-inline: auto;
-}
-
-toasty-toast[hidden] {
+toasty-toaster:not(:has(toasty-toast:not([hidden]))) > button[name="close-all"] {
   display: none;
 }
+
 toasty-toast {
-  --_spacing: 1rem;
-  --_radius: .3rem;
-  --_duration: .5s;
-  animation: slideUp var(--_duration) ease forwards 1;
-  background-color: rgb(var(--color-background, 255,255,255));
-  border: 1px solid rgb(var(--color-foreground, 0,0,0));
-  border-radius: var(--_radius);
-  color: rgb(var(--color-foreground, 0,0,0));
+  --_duration: var(--toasty-duration, .2s);
+  --_offset: 100%;
+  animation: toasty-in var(--_duration) ease;
+  background-color: var(--toasty-background, rgb(var(--color-background, 255,255,255)));
+  border: 1px solid var(--toasty-border-color, rgb(var(--color-foreground, 0,0,0)));
+  border-radius: var(--toasty-radius, .3rem);
+  color: var(--toasty-color, rgb(var(--color-foreground, 0,0,0)));
   display: block;
-  margin: var(--_spacing);
   max-width: calc(100vw - var(--_spacing) * 6);
   padding: var(--_spacing) calc(var(--_spacing) * 2) var(--_spacing) var(--_spacing);
   position: relative;
   text-align: left;
   width: fit-content;
-  will-change: transform;
+}
+toasty-toaster[vertical="top"] toasty-toast {
+  --_offset: -100%;
+}
+toasty-toast[closing] {
+  animation: toasty-out var(--_duration) ease forwards;
+}
+toasty-toast[hidden] {
+  display: none;
 }
 toasty-toast * {
   margin: 0;
   padding: 0;
 }
+toasty-toast [data-field]:empty {
+  display: none;
+}
 toasty-toast button {
+  font: inherit;
+  /* Minimum target size, WCAG 2.5.8 */
+  min-height: 24px;
+  min-width: 24px;
+  padding: calc(var(--_spacing) / 4) calc(var(--_spacing) / 2);
+}
+toasty-toast button[name="close"] {
   background-color: transparent;
-  color: black;
+  border: 0;
+  color: inherit;
+  line-height: 1;
   padding: calc(var(--_spacing) / 4);
   position: absolute;
   right: calc(var(--_spacing) / 2);
   top: 50%;
   transform: translateY(-50%);
-  z-index: 2;
 }
 
-toasty-toast a::after {
-  content: '';
-  inset: 0;
-  position: absolute;
-  z-index: 1;
-}
-
-@keyframes slideDown {
+@keyframes toasty-in {
   from {
-    transform: translateY(-100%);
     opacity: 0;
+    transform: translateY(var(--_offset));
   }
 }
-@keyframes slideUp {
-  from {
-    transform: translateY(100%);
+@keyframes toasty-out {
+  to {
     opacity: 0;
+    transform: translateY(var(--_offset));
   }
 }
 
-@media (prefers-reduced-motion) {
-  * {
-    animation-duration: 0s !important;
+@media (prefers-reduced-motion: reduce) {
+  toasty-toast,
+  toasty-toast[closing] {
+    animation: none;
   }
 }

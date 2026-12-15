@@ -1,10 +1,21 @@
 {
   "name": "toasty-toast",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "A web component for toast alert messages",
   "main": "toasty-toast.js",
+  "type": "module",
+  "exports": {
+    ".": "./toasty-toast.js",
+    "./toasty-toast.js": "./toasty-toast.js",
+    "./toasty-toast.css": "./toasty-toast.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "toasty-toast.js",
+    "toasty-toast.css"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "web-test-runner"
   },
   "repository": {
     "type": "git",
@@ -15,5 +26,11 @@
   "bugs": {
     "url": "https://github.com/dleatherman/toasty-toast/issues"
   },
-  "homepage": "https://github.com/dleatherman/toasty-toast#readme"
+  "homepage": "https://github.com/dleatherman/toasty-toast#readme",
+  "devDependencies": {
+    "@esm-bundle/chai": "^4.3.4-fix.0",
+    "@web/test-runner": "^1.0.1",
+    "@web/test-runner-commands": "^1.1.0",
+    "axe-core": "^4.14.1"
+  }
 }
